@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: geo
+    database: RETAIL_PROJECT
+    schema: GEO
+    tables:
+      - name: gps_pings
+      - name: stores
