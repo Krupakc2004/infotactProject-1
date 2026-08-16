@@ -1,3 +1,8 @@
+-- Day 4 verification (2026-08-16):
+-- - Checked ping_timestamp format: consistent YYYY-MM-DD HH:MI:SS, no mixed formats
+-- - Checked for duplicate pings (same customer_id, store_id, timestamp): 0 found
+-- - Checked for unmatched pings (NULL store_id after join): 0 found
+-- No code changes needed — model verified clean.
 with pings as (
     select * from {{ ref('stg_pings_with_nearest_store') }}
 ),
