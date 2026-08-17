@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_gps_pings
+    description: "Raw anonymized GPS ping data, cleaned from the source table."
+    columns:
+      - name: customer_id
+        description: "Anonymized device/customer identifier."
+        tests:
+          - not_null
+
+      - name: ping_timestamp
+        description: "Timestamp of the GPS ping (stored as string, cast downstream)."
+        tests:
+          - not_null
+
+  - name: stg_stores
+    description: "Store location reference data."
+    columns:
+      - name: store_id
+        description: "Unique identifier for each store."
+        tests:
+          - not_null
+          - unique
+
+      - name: store_name
+        description: "Display name of the store."
+        tests:
+          - not_null
+
+  - name: stg_pings_with_nearest_store
+    description: "GPS pings joined to their nearest store location."
+    columns:
+      - name: customer_id
+        description: "Anonymized device/customer identifier."
+        tests:
+          - not_null
+
+      - name: store_id
+        description: "Store the ping was matched to."
+        tests:
+          - not_null
+
+      - name: ping_timestamp
+        description: "Timestamp of the ping."
+        tests:
+          - not_null
