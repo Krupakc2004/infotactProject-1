@@ -40,6 +40,23 @@ to detect yet. This is a limitation of the current mock nearest-store join logic
 Real overlap is expected to appear once the real spatial join (movement-based, not
 single fixed-location) is integrated.
 
+## Real spatial join integration (Day 9)
+
+A teammate (Jayashree) built a real, distance-based spatial join in a separate Snowflake
+account, matching each GPS ping to its nearest store using the haversine formula. Since her
+account is separate from this project's Snowflake account, her output was exported as a CSV
+snapshot (20 sample rows) and loaded here as a dbt seed (`seeds/jayashree_catchment_pings.csv`).
+
+- **`stg_pings_real_spatial_join`** — Renames her raw columns (`USER_ID`, `TS`, `STORE_ID`,
+  `STORE_NAME`, `DISTANCE_KM`) to match this project's naming convention (`customer_id`,
+  `ping_timestamp`, `store_id`, `store_name`, `distance_km`).
+
+**Note:** This is intentionally kept separate from the existing `stg_pings_with_nearest_store`
+model. It is not yet integrated into the main pipeline (`fct_footfall_hourly`,
+`cannibalization_overlap`, `cannibalization_pairs`) — those still run on the original mock
+join. Full integration is pending, since her sample data currently covers only 3 stores
+(vs. 5 in the mock dataset) and is a static 20-row snapshot rather than a live connection.
+
 ## Tests
 
 `schema.yml` in `models/staging/` includes `not_null` and `unique` tests on key columns
